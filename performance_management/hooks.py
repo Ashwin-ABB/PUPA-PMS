@@ -8,6 +8,12 @@ required_apps = ["frappe", "hrms"]
 
 after_install = "performance_management.install.ensure_defaults"
 after_migrate = ["performance_management.install.ensure_defaults"]
+before_migrate = ["performance_management.install.ensure_modules"]
 
 # makes get_print_data() available to the coloured Sales Traffic Light print formats
 jinja = {"methods": ["performance_management.sales_traffic_light.traffic_light.get_print_data"]}
+
+# no check-in until every policy assigned to the employee is accepted
+doc_events = {
+	"Employee Checkin": {"validate": "performance_management.policies.checkin.validate_policies_accepted"},
+}

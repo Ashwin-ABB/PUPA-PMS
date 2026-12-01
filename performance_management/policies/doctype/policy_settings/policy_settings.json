@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "creation": "2026-11-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enforce_before_checkin",
+  "min_seconds_before_accept",
+  "notify_emails"
+ ],
+ "fields": [
+  {
+   "fieldname": "enforce_before_checkin",
+   "fieldtype": "Check",
+   "label": "Block Check-in Until All Policies Are Accepted",
+   "default": "1"
+  },
+  {
+   "fieldname": "min_seconds_before_accept",
+   "fieldtype": "Int",
+   "label": "Minimum Seconds Between Opening and Accepting",
+   "default": "10",
+   "description": "Stops accepting without reading. Use 0 to switch it off."
+  },
+  {
+   "fieldname": "notify_emails",
+   "fieldtype": "Small Text",
+   "label": "Email HR When an Employee Accepts All Policies",
+   "description": "Email addresses, separated by commas. If empty, every enabled user with the HR Manager role is emailed."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-26 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Policies",
+ "name": "Policy Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1,
+ "track_changes": 1
+}

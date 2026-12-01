@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Policies</title>
+<style>
+	* { box-sizing: border-box; }
+	body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f1f5f4; color: #0f172a; }
+	.wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+	h1 { font-size: 20px; margin: 8px 0 2px; }
+	.sub { color: #475569; font-size: 14px; margin-bottom: 12px; }
+	#banner { padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 15px; background: #fef9c3; color: #713f12; }
+	#banner.done { background: #dcfce7; color: #14532d; }
+	#banner.err { background: #fee2e2; color: #7f1d1d; }
+	.card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+	.card h2 { font-size: 16px; margin: 0 0 4px; }
+	.meta { color: #64748b; font-size: 12px; margin-bottom: 8px; }
+	.desc { font-size: 14px; margin-bottom: 10px; }
+	.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+	button { border: 0; border-radius: 8px; padding: 10px 14px; font-size: 15px; font-weight: 600; color: #fff; background: #0f766e; }
+	button.secondary { background: #1d4ed8; }
+	button:disabled { opacity: .45; }
+	.chip { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 10px; }
+	.Accepted { background: #bbf7d0; color: #166534; }
+	.Opened { background: #fef08a; color: #854d0e; }
+	.Notopened { background: #fecaca; color: #991b1b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+	<h1>Company Policies</h1>
+	<div class="sub" id="who"></div>
+	<div id="banner">Loading...</div>
+	<div id="list"></div>
+</div>
+<script>
+var CSRF = "{{ csrf_token }}";
+var API = "/api/method/performance_management.policies.api.";
+var banner = document.getElementById("banner");
+
+function errorText(data) {
+	try {
+		var msgs = JSON.parse(data._server_messages || "[]");
+		if (msgs.length) {
+			return new DOMParser().parseFromString(JSON.parse(msgs[0]).message || "", "text/html").body.textContent;
+		}
+	} catch (e) {}
+	return "Something went wrong. Please try again.";
+}
+
+function post(method, policy) {
+	var body = new URLSearchParams();
+	body.append("policy", policy);
+	return fetch(API + method, {
+		method: "POST",
+		credentials: "same-origin",
+		headers: { "X-Frappe-CSRF-Token": CSRF, "Accept": "application/json" },
+		body: body
+	}).then(function (r) {
+		return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+	});
+}
+
+function esc(s) {
+	var d = document.createElement("div");
+	d.textContent = s == null ? "" : s;
+	return d.innerHTML;
+}
+
+function show(message, cls) {
+	banner.textContent = message;
+	banner.className = cls || "";
+}
+
+function render(d) {
+	document.getElementById("who").textContent = d.employee + (d.department ? " - " + d.department : "");
+	if (!d.policies.length) {
+		show("No policies are assigned to your department.", "done");
+	} else if (d.pending) {
+		show(d.pending + " of " + d.policies.length + " policies still to read and accept. You can check in once all are accepted.");
+	} else {
+		show("All policies accepted. You can now check in.", "done");
+	}
+	var html = "";
+	d.policies.forEach(function (p, i) {
+		var accepted = p.status === "Accepted";
+		html += '<div class="card"><h2>' + esc(p.title) + '</h2>';
+		html += '<div class="meta">Version ' + esc(p.version) + (p.effective_date ? " - effective " + esc(p.effective_date) : "") +
+			' <span class="chip ' + p.status.replace(" ", "") + '">' + esc(p.status) + "</span></div>";
+		if (p.description) { html += '<div class="desc">' + esc(p.description) + "</div>"; }
+		html += '<div class="row">';
+		html += '<button class="secondary" data-read="' + i + '">' + (accepted ? "Read again" : "1. Read policy") + "</button>";
+		if (!accepted) {
+			html += '<button data-accept="' + i + '"' + (p.status === "Not opened" ? " disabled" : "") + ">2. I have read and accept</button>";
+		} else {
+			html += '<span class="meta">Accepted ' + esc(p.accepted_on) + "</span>";
+		}
+		html += "</div></div>";
+	});
+	var list = document.getElementById("list");
+	list.innerHTML = html;
+
+	Array.prototype.forEach.call(list.querySelectorAll("[data-read]"), function (b) {
+		b.onclick = function () {
+			var p = d.policies[b.getAttribute("data-read")];
+			window.open(p.view_url, "_blank");   // opened first so the phone does not block it
+			if (p.status !== "Accepted") {
+				post("mark_opened", p.name).then(function () {
+					show("Read the policy, then come back and press 'I have read and accept'. (Wait " + d.min_seconds + " seconds at least.)");
+					var accept = list.querySelector('[data-accept="' + b.getAttribute("data-read") + '"]');
+					if (accept) { accept.disabled = false; }
+				});
+			}
+		};
+	});
+	Array.prototype.forEach.call(list.querySelectorAll("[data-accept]"), function (b) {
+		b.onclick = function () {
+			var p = d.policies[b.getAttribute("data-accept")];
+			b.disabled = true;
+			post("accept_policy", p.name).then(function (res) {
+				if (res.ok) { load(); } else { show(errorText(res.data), "err"); b.disabled = false; }
+			});
+		};
+	});
+}
+
+function load() {
+	fetch(API + "get_my_policies", { credentials: "same-origin", headers: { "Accept": "application/json" } })
+		.then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+		.then(function (res) {
+			if (res.ok && res.data.message) { render(res.data.message); } else { show(errorText(res.data), "err"); }
+		})
+		.catch(function () { show("Could not load the policies. Please try again.", "err"); });
+}
+load();
+</script>
+</body>
+</html>
