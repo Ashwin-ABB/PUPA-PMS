@@ -17,3 +17,11 @@ jinja = {"methods": ["performance_management.sales_traffic_light.traffic_light.g
 doc_events = {
 	"Employee Checkin": {"validate": "performance_management.policies.checkin.validate_policies_accepted"},
 }
+
+# Employee Checkin: each employee sees only their own; System Manager and HR Manager see all
+permission_query_conditions = {
+	"Employee Checkin": "performance_management.permissions.employee_checkin_condition",
+}
+has_permission = {
+	"Employee Checkin": "performance_management.permissions.employee_checkin_permission",
+}
