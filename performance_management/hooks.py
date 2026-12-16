@@ -22,6 +22,3 @@ doc_events = {
 permission_query_conditions = {
 	"Employee Checkin": "performance_management.permissions.employee_checkin_condition",
 }
-has_permission = {
-	"Employee Checkin": "performance_management.permissions.employee_checkin_permission",
-}
