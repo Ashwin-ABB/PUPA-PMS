@@ -29,8 +29,8 @@ def employee_checkin_permission(doc, ptype=None, user=None):
 	user = user or frappe.session.user
 	if _full_access(user):
 		return None
-	if ptype == "create" and doc.get("device_id"):
-		return None  # check-ins pushed by a biometric device belong to the device's own user
+	if ptype == "create":
+		return None  # creating is decided by the role rules only (this hook was refusing every new check-in)
 	own = _own_employee(user)
 	if own and doc.get("employee") == own:
 		return None  # yours: the normal role permissions decide
