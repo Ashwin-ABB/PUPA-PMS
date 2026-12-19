@@ -9,7 +9,7 @@ from performance_management.kra.doctype.rating_score_master.rating_score_master 
 )
 from performance_management.sales_traffic_light.traffic_light import ensure_rule_sets as sales_rule_sets
 from performance_management.worker_driver_security_tl.traffic_light import ensure_rule_sets as wds_rule_sets
-
+from performance_management.desktop_icons import ensure_desktop_icons
 
 def ensure_defaults():
 	"""Seed every settings and master record. Runs after install and after each migrate."""
@@ -18,6 +18,7 @@ def ensure_defaults():
 	rating_score_defaults()
 	sales_rule_sets()
 	wds_rule_sets()
+	ensure_desktop_icons()
 
 
 def ensure_modules():
