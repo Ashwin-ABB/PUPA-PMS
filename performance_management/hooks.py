@@ -22,3 +22,21 @@ doc_events = {
 permission_query_conditions = {
 	"Employee Checkin": "performance_management.permissions.employee_checkin_condition",
 }
+
+# Tiles on the home grid (one per workspace). Shown only to HR.
+add_to_apps_screen = [
+	{
+		"name": "ho_pms",
+		"logo": "/assets/performance_management/images/ho-pms.png",
+		"title": "HO PMS",
+		"route": "/desk/ho-pms",
+		"has_permission": "performance_management.apps_screen.has_hr_access",
+	},
+	{
+		"name": "sales_pms",
+		"logo": "/assets/performance_management/images/sales-pms.png",
+		"title": "Sales PMS",
+		"route": "/desk/sales-pms",
+		"has_permission": "performance_management.apps_screen.has_hr_access",
+	},
+]
