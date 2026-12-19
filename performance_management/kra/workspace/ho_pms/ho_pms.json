@@ -1,0 +1,57 @@
+{
+ "doctype": "Workspace",
+ "name": "HO PMS",
+ "label": "HO PMS",
+ "title": "HO PMS",
+ "module": "KRA",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "users",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">HO PMS</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Monthly KPI Entry\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HO PTS Entry\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Internal Feedback\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Manager Rating Employee\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Rating Manager\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HO Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Team Rating\", \"col\": 4}}]",
+ "shortcuts": [
+  {
+   "label": "Monthly KPI Entry",
+   "type": "DocType",
+   "link_to": "Monthly KPI Entry"
+  },
+  {
+   "label": "HO PTS Entry",
+   "type": "DocType",
+   "link_to": "HO PTS Entry"
+  },
+  {
+   "label": "Internal Feedback",
+   "type": "DocType",
+   "link_to": "Internal Feedback"
+  },
+  {
+   "label": "Manager Rating Employee",
+   "type": "DocType",
+   "link_to": "Manager Rating Employee"
+  },
+  {
+   "label": "Employee Rating Manager",
+   "type": "DocType",
+   "link_to": "Employee Rating Manager"
+  },
+  {
+   "label": "HO Traffic Light",
+   "type": "Report",
+   "link_to": "HO Traffic Light",
+   "report_ref_doctype": "Employee"
+  },
+  {
+   "label": "Team Rating",
+   "type": "Report",
+   "link_to": "Team Rating",
+   "report_ref_doctype": "Employee"
+  }
+ ],
+ "links": [],
+ "roles": [],
+ "charts": [],
+ "number_cards": [],
+ "docstatus": 0,
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}

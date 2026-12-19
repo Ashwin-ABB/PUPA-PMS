@@ -1,0 +1,56 @@
+{
+ "doctype": "Workspace",
+ "name": "Sales PMS",
+ "label": "Sales PMS",
+ "title": "Sales PMS",
+ "module": "Sales Traffic Light",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "trending-up",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Sales PMS</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BDE Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ASM Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Home Care Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inshop Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gallery Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Traffic Light Rules\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Traffic Light Report\", \"col\": 4}}]",
+ "shortcuts": [
+  {
+   "label": "BDE Traffic Light",
+   "type": "DocType",
+   "link_to": "BDE Traffic Light"
+  },
+  {
+   "label": "ASM Traffic Light",
+   "type": "DocType",
+   "link_to": "ASM Traffic Light"
+  },
+  {
+   "label": "Home Care Traffic Light",
+   "type": "DocType",
+   "link_to": "Home Care Traffic Light"
+  },
+  {
+   "label": "Inshop Traffic Light",
+   "type": "DocType",
+   "link_to": "Inshop Traffic Light"
+  },
+  {
+   "label": "Gallery Traffic Light",
+   "type": "DocType",
+   "link_to": "Gallery Traffic Light"
+  },
+  {
+   "label": "Traffic Light Rules",
+   "type": "DocType",
+   "link_to": "Traffic Light Rules"
+  },
+  {
+   "label": "Sales Traffic Light Report",
+   "type": "Report",
+   "link_to": "Sales Traffic Light Report",
+   "report_ref_doctype": "Employee"
+  }
+ ],
+ "links": [],
+ "roles": [],
+ "charts": [],
+ "number_cards": [],
+ "docstatus": 0,
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}
