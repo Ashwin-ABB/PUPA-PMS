@@ -2,7 +2,7 @@ import frappe
 
 # Desk icons shipped with the app. Each opens the Desk module named in module_name.
 ICONS = [
-	{"label": "HO PMS", "module_name": "HO Traffic Light"},
+	{"label": "HO PMS", "module_name": "KRA"},
 	{"label": "Sales PMS", "module_name": "Sales Traffic Light"},
 ]
 APP = "performance_management"
