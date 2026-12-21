@@ -7,8 +7,19 @@
  "public": 1,
  "is_hidden": 0,
  "icon": "trending-up",
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Sales PMS</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BDE Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ASM Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Home Care Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inshop Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gallery Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Traffic Light Rules\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Traffic Light Report\", \"col\": 4}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Dashboard</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Dashboard\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Traffic Light Report\", \"col\": 4}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Entry</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BDE Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ASM Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Home Care Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inshop Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gallery Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Traffic Light Rules\", \"col\": 4}}]",
  "shortcuts": [
+  {
+   "label": "Sales Dashboard",
+   "type": "URL",
+   "url": "/sales-pms"
+  },
+  {
+   "label": "Sales Traffic Light Report",
+   "type": "Report",
+   "link_to": "Sales Traffic Light Report",
+   "report_ref_doctype": "Employee"
+  },
   {
    "label": "BDE Traffic Light",
    "type": "DocType",
@@ -38,12 +49,6 @@
    "label": "Traffic Light Rules",
    "type": "DocType",
    "link_to": "Traffic Light Rules"
-  },
-  {
-   "label": "Sales Traffic Light Report",
-   "type": "Report",
-   "link_to": "Sales Traffic Light Report",
-   "report_ref_doctype": "Employee"
   }
  ],
  "links": [],
