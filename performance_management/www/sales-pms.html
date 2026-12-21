@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sales Performance</title>
+<link rel="stylesheet" href="/assets/performance_management/pms/pms.css">
+</head>
+<body>
+<div class="top">
+	<div class="logo">pupa</div>
+	<div class="ttl"><b>Sales Performance</b><div class="sub">Sales traffic light sheets · monthly</div></div>
+</div>
+<div class="wrap">
+	<div class="controls">
+		<div><div class="sub">Month</div><select id="f-month"></select></div>
+		<div><div class="sub">Year</div><input id="f-year" type="number" style="width:100px"></div>
+		<div><div class="sub" id="f-extra-label"></div><input id="f-extra" style="width:200px"></div>
+		<button class="primary" id="refresh" type="button">Show</button>
+	</div>
+	<div id="err"></div>
+	<div id="cards" class="cards"></div>
+	<div class="grid2">
+		<div class="panel">
+			<h3>Score bands by column</h3>
+			<div id="tabs" class="tabs"></div>
+			<div id="bars"></div>
+		</div>
+		<div class="panel">
+			<h3>Employees by total colour</h3>
+			<div id="donut" style="text-align:center"></div>
+			<div id="legend-list"></div>
+		</div>
+	</div>
+	<div class="panel">
+		<h3>Employee scores</h3>
+		<div id="table"></div>
+	</div>
+</div>
+<script src="/assets/performance_management/pms/pms.js"></script>
+<script>
+PMS_PAGE({
+	api: "performance_management.pms_pages.get_sales_page",
+	extraParam: "employee",
+	extraLabel: "Employee (optional)"
+});
+</script>
+</body>
+</html>
