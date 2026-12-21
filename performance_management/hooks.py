@@ -23,20 +23,13 @@ permission_query_conditions = {
 	"Employee Checkin": "performance_management.permissions.employee_checkin_condition",
 }
 
-# Tiles on the home grid (one per workspace). Shown only to HR.
+# One home-grid tile per app. It opens the HR page, which links to HO PMS and Sales PMS.
 add_to_apps_screen = [
 	{
-		"name": "ho_pms",
+		"name": "performance_management",
 		"logo": "/assets/performance_management/images/ho-pms.png",
-		"title": "HO PMS",
-		"route": "/desk/ho-pms",
-		"has_permission": "performance_management.apps_screen.has_hr_access",
-	},
-	{
-		"name": "sales_pms",
-		"logo": "/assets/performance_management/images/sales-pms.png",
-		"title": "Sales PMS",
-		"route": "/desk/sales-pms",
+		"title": "Performance Management",
+		"route": "/performance",
 		"has_permission": "performance_management.apps_screen.has_hr_access",
 	},
 ]
