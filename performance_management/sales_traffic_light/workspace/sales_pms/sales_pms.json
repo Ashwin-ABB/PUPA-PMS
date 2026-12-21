@@ -51,7 +51,92 @@
    "link_to": "Traffic Light Rules"
   }
  ],
- "links": [],
+ "links": [
+  {
+   "label": "Entry",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 5,
+   "onboard": 0
+  },
+  {
+   "label": "BDE Traffic Light",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "BDE Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "ASM Traffic Light",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "ASM Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Home Care Traffic Light",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Home Care Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Inshop Traffic Light",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Inshop Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Gallery Traffic Light",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Gallery Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Configuration",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 1,
+   "onboard": 0
+  },
+  {
+   "label": "Traffic Light Rules",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Traffic Light Rules",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Reports",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 1,
+   "onboard": 0
+  },
+  {
+   "label": "Sales Traffic Light Report",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Sales Traffic Light Report",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 1
+  }
+ ],
  "roles": [],
  "charts": [],
  "number_cards": [],
