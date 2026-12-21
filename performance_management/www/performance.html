@@ -9,9 +9,14 @@
 	body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #eef1f4; color: #0f172a; }
 	header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
 	.logo { background: #dc2626; color: #fff; font-weight: 700; font-style: italic; padding: 6px 10px; border-radius: 4px; }
-	.wrap { max-width: 900px; margin: 0 auto; padding: 20px; }
-	h1 { font-size: 22px; margin: 4px 0 16px; }
+	.wrap { max-width: 960px; margin: 0 auto; padding: 20px; }
+	h1 { font-size: 22px; margin: 4px 0 14px; }
 	h2 { font-size: 15px; margin: 22px 0 10px; color: #475569; }
+	.tabs { display: inline-flex; background: #e2e8f0; border-radius: 10px; padding: 4px; margin-bottom: 16px; }
+	.tabs button { border: 0; background: transparent; padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #475569; cursor: pointer; }
+	.tabs button.on { background: #fff; color: #dc2626; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+	.pane { display: none; }
+	.pane.on { display: block; }
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 	.card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.06); text-decoration: none; color: inherit; display: block; }
 	.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
@@ -27,16 +32,52 @@
 </header>
 <div class="wrap">
 	<h1>Choose a dashboard</h1>
-	<div class="grid">
-		<a class="card primary" href="/ho-pms"><div class="t">HO PMS</div><div class="d">Head Office scores: team rating, internal feedback, KPI and PTS</div></a>
-		<a class="card primary" href="/sales-pms"><div class="t">Sales PMS</div><div class="d">Sales traffic light sheets for BDE, ASM, Home Care, Inshop and Gallery</div></a>
+	<div class="tabs">
+		<button class="on" data-pane="dash">Dashboard</button>
+		<button data-pane="entry">Entry</button>
 	</div>
-	<h2>Other</h2>
-	<div class="grid">
-		<a class="card" href="/app/policy"><div class="t">Policies</div><div class="d">Company policies and acceptance</div></a>
-		<a class="card" href="/app/query-report/Policy Acknowledgement Status"><div class="t">Policy status</div><div class="d">Who has accepted each policy</div></a>
-		<a class="card" href="/app"><div class="t">Desk</div><div class="d">Open the full Desk</div></a>
+
+	<div id="dash" class="pane on">
+		<div class="grid">
+			<a class="card primary" href="/ho-pms"><div class="t">HO PMS</div><div class="d">Head Office scores: team rating, internal feedback, KPI and PTS</div></a>
+			<a class="card primary" href="/sales-pms"><div class="t">Sales PMS</div><div class="d">Sales traffic light sheets for BDE, ASM, Home Care, Inshop and Gallery</div></a>
+		</div>
+		<h2>Other</h2>
+		<div class="grid">
+			<a class="card" href="/app/policy"><div class="t">Policies</div><div class="d">Company policies and acceptance</div></a>
+			<a class="card" href="/app/query-report/Policy Acknowledgement Status"><div class="t">Policy status</div><div class="d">Who has accepted each policy</div></a>
+			<a class="card" href="/app"><div class="t">Desk</div><div class="d">Open the full Desk</div></a>
+		</div>
+	</div>
+
+	<div id="entry" class="pane">
+		<h2>Head Office (HO PMS)</h2>
+		<div class="grid">
+			<a class="card" href="/app/monthly-kpi-entry"><div class="t">Monthly KPI Entry</div><div class="d">Monthly KPI actual values</div></a>
+			<a class="card" href="/app/ho-pts-entry"><div class="t">HO PTS Entry</div><div class="d">Daily, weekly and monthly checklist</div></a>
+			<a class="card" href="/app/internal-feedback"><div class="t">Internal Feedback</div><div class="d">Feedback scores for the month</div></a>
+			<a class="card" href="/app/manager-rating-employee"><div class="t">Manager Rating Employee</div><div class="d">Manager's rating of each employee</div></a>
+			<a class="card" href="/app/employee-rating-manager"><div class="t">Employee Rating Manager</div><div class="d">Team's rating of their manager</div></a>
+		</div>
+		<h2>Sales (Traffic Light sheets)</h2>
+		<div class="grid">
+			<a class="card" href="/app/bde-traffic-light"><div class="t">BDE</div><div class="d">Business development sheet</div></a>
+			<a class="card" href="/app/asm-traffic-light"><div class="t">ASM</div><div class="d">Area sales manager sheet</div></a>
+			<a class="card" href="/app/home-care-traffic-light"><div class="t">Home Care</div><div class="d">Home care sheet</div></a>
+			<a class="card" href="/app/inshop-traffic-light"><div class="t">Inshop</div><div class="d">Inshop sheet</div></a>
+			<a class="card" href="/app/gallery-traffic-light"><div class="t">Gallery</div><div class="d">Gallery sheet</div></a>
+		</div>
 	</div>
 </div>
+<script>
+document.querySelectorAll(".tabs button").forEach(function (b) {
+	b.onclick = function () {
+		document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.remove("on"); });
+		document.querySelectorAll(".pane").forEach(function (p) { p.classList.remove("on"); });
+		b.classList.add("on");
+		document.getElementById(b.getAttribute("data-pane")).classList.add("on");
+	};
+});
+</script>
 </body>
 </html>
