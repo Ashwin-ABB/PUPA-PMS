@@ -7,8 +7,17 @@
 <style>
 	* { box-sizing: border-box; }
 	body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #eef1f4; color: #0f172a; }
-	header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+	header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 12px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 	.logo { background: #dc2626; color: #fff; font-weight: 700; font-style: italic; padding: 6px 10px; border-radius: 4px; }
+	.ttl { flex: 0 0 auto; }
+	.search { flex: 1 1 280px; position: relative; max-width: 520px; margin: 0 auto; }
+	.search input { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
+	.results { position: absolute; left: 0; right: 0; top: 44px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); max-height: 360px; overflow: auto; z-index: 10; display: none; }
+	.results a { display: block; padding: 10px 12px; text-decoration: none; color: inherit; border-bottom: 1px solid #f1f5f9; }
+	.results a:hover { background: #fef2f2; }
+	.results .dt { color: #64748b; font-size: 12px; }
+	.results .msg { padding: 12px; color: #64748b; font-size: 13px; }
+	.home { background: #dc2626; color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; white-space: nowrap; }
 	.wrap { max-width: 960px; margin: 0 auto; padding: 20px; }
 	h1 { font-size: 22px; margin: 4px 0 14px; }
 	h2 { font-size: 15px; margin: 22px 0 10px; color: #475569; }
@@ -28,7 +37,12 @@
 <body>
 <header>
 	<div class="logo">pupa</div>
-	<div><b>Performance Management</b><div style="color:#64748b;font-size:12px">HR</div></div>
+	<div class="ttl"><b>Performance Management</b><div style="color:#64748b;font-size:12px">HR</div></div>
+	<div class="search">
+		<input id="q" type="search" placeholder="Search employees, forms, reports..." autocomplete="off">
+		<div id="results" class="results"></div>
+	</div>
+	<a class="home" href="/app">Desk home</a>
 </header>
 <div class="wrap">
 	<h1>Choose a dashboard</h1>
@@ -78,6 +92,51 @@ document.querySelectorAll(".tabs button").forEach(function (b) {
 		document.getElementById(b.getAttribute("data-pane")).classList.add("on");
 	};
 });
+
+(function () {
+	var input = document.getElementById("q");
+	var box = document.getElementById("results");
+	var timer = null;
+
+	function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
+	function show(html) { box.innerHTML = html; box.style.display = "block"; }
+	function hide() { box.style.display = "none"; }
+
+	function routeOf(r) {
+		if (r.route) { return r.route; }
+		var slug = (r.doctype || "").toLowerCase().replace(/ /g, "-");
+		return "/app/" + slug + "/" + encodeURIComponent(r.name || "");
+	}
+
+	function search(text) {
+		fetch("/api/method/frappe.utils.global_search.search?text=" + encodeURIComponent(text) + "&limit=12",
+			{ credentials: "same-origin", headers: { Accept: "application/json" } })
+			.then(function (r) { return r.json(); })
+			.then(function (d) {
+				var rows = d.message || [];
+				if (!rows.length) { show('<div class="msg">No matches for "' + esc(text) + '"</div>'); return; }
+				show(rows.map(function (r) {
+					return '<a href="' + esc(routeOf(r)) + '"><div>' + esc(r.title || r.name) + '</div><div class="dt">' + esc(r.doctype || "") + "</div></a>";
+				}).join(""));
+			})
+			.catch(function () { show('<div class="msg">Search is not available right now. Use Desk home instead.</div>'); });
+	}
+
+	input.addEventListener("input", function () {
+		clearTimeout(timer);
+		var text = input.value.trim();
+		if (text.length < 2) { hide(); return; }
+		timer = setTimeout(function () { search(text); }, 300);
+	});
+	input.addEventListener("keydown", function (e) {
+		if (e.key === "Enter") {
+			var first = box.querySelector("a");
+			if (first) { window.location.href = first.getAttribute("href"); }
+		}
+		if (e.key === "Escape") { hide(); }
+	});
+	document.addEventListener("click", function (e) { if (!e.target.closest(".search")) { hide(); } });
+})();
 </script>
 </body>
 </html>
